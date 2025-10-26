@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travelsphere</title>
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    /* Background Video */
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.4);
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 10;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    .logo span {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 1px;
+    }
+    
+
+    .nav-links a {
+      margin-left: 1.5rem;
+      color: white;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #facc15;
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    section h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    section p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin-bottom: 2rem;
+    }
+
+    /* Button */
+    .button {
+      padding: 10px 20px;
+      background-color: #4f46e5;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .button:hover {
+      background-color: #221b815a;
+    }
+
+    /* Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+     /* Container for the cards */
+    .card-container {
+      display: flex;             /* makes children side by side */
+      justify-content: center;   /* center horizontally */
+      gap: 20px;                 /* space between cards */
+      flex-wrap: wrap;           /* stack on smaller screens */
+      margin-top: 30px;
+      position: relative;        /* make cards above video */
+      z-index: 1;
+    }
+    .card {
+      width: 250px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1); 
+      backdrop-filter: blur(8px);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin-bottom: 5px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #fff;
+    }
+    /* Menu Table Styling */
+.table-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  overflow-x: auto;
+  width: 100%;
+}
+
+.styled-table {
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 1rem;
+  min-width: 80%;
+  border-radius: 15px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  color: white;
+}
+
+.styled-table th,
+.styled-table td {
+  padding: 15px 20px;
+  text-align: center;
+}
+
+.styled-table thead tr {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #facc15;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.styled-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.styled-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: scale(1.02);
+}
+
+.styled-table small {
+  color: #d1d5db;
+  font-size: 0.8rem;
+}
+
+.styled-table a.button {
+  padding: 8px 15px;
+  font-size: 0.9rem;
+}
+
+        /* Register Form Styling */
+.form-container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 2rem;
+  width: 350px;
+  margin: 2rem auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  text-align: left;
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.form-container h2 {
+  text-align: center;
+  color: #facc15;
+  margin-bottom: 1rem;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+}
+
+.form-container label {
+  font-weight: bold;
+  display: block;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.form-container input {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 5px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  outline: none;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.form-container input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.form-container input:focus {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 10px #facc15;
+}
+
+.form-container .button {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 10px;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  background: #4f46e5;
+  color: white;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.form-container .button:hover {
+  background: #facc15;
+  color: black;
+}
+
+.back-button {
+  display: inline-block;
+  margin-top: 2rem;
+}
+
+  /* Popup Styling */
+  .popup {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+
+  .popup:target {
+    display: flex;
+  }
+
+  .popup-content {
+    background: rgba(45, 40, 40, 0.395);
+    backdrop-filter: blur(70px);
+    color: rgba(186, 189, 39, 0.916);
+    padding: 2rem;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 450px;
+    text-align: center;
+    animation: popUp 0.5s ease forwards;
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
+    position: relative;
+  }
+
+  @keyframes popUp {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .close {
+    position: absolute;
+    top: 10px; right: 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+  }
+
+  .close:hover {
+    color: #facc15;
+  }
+
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      section h1 {
+        font-size: 2rem;
+      }
+
+      .nav-links a {
+        margin-left: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <video class="video-bg" autoplay muted loop playsinline>
+    <source src="C:\web designing\Italy by Drone (4K) - YouTube - Copy (2).MP4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="C:\web designing\Travelsphere\travelsphere.png" alt="travelsphere" />
+        <span>Where every journey feels like a <b><i>DREAM</i></b></span>
+      </div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#register">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="fade-in">
+    <h1>Welcome to Travelsphere</h1>
+    <p>Experience the world through your screen — where adventure meets elegance. Let’s explore together!</p>
+    <a href="#menu" class="button">Explore Now</a>
+  </section>
+  <section id="destinations">
+  <h1>Top Destinations</h1>
+  <div class="card-container">
+
+    <div class="card">
+      <img src="indian.png" alt="India">
+      <h3>INDIA</h3>
+      <p>Discover the diverse beauty of India — from the iconic Taj Mahal and royal palaces of Jaipur to the serene backwaters of Kerala and vibrant beaches of Goa.</p>
+      <a href="#india-popup" class="button">Learn More</a>
+    </div>
+
+    <div class="card">
+      <img src="greece.png" alt="Greece">
+      <h3>GREECE</h3>
+      <p>Discover ancient history and breathtaking beauty in Greece, from the whitewashed cliffs of Santorini to the majestic Parthenon in Athens.</p>
+      <a href="#greece-popup" class="button">Learn More</a>
+    </div>
+
+    <div class="card">
+      <img src="italy.png" alt="Italy">
+      <h3>ITALY</h3>
+      <p>Experience the romance and art of Italy through the canals of Venice, the ruins of Rome, and the timeless beauty of Florence.</p>
+      <a href="#italy-popup" class="button">Learn More</a>
+    </div>
+
+
+    <div class="card">
+      <img src="thailand.png" alt="Thailand">
+      <h3>THAILAND</h3>
+      <p>Embrace the vibrant culture and tropical charm of Thailand with golden temples in Bangkok and pristine beaches in Phuket.</p>
+      <a href="#thailand-popup" class="button">Learn More</a>
+    </div>
+
+    <div class="card">
+      <img src="london.png" alt="London">
+      <h3>LONDON</h3>
+      <p>Explore London’s royal heritage with landmarks like Big Ben, Buckingham Palace, and the Tower Bridge.</p>
+      <a href="#london-popup" class="button">Learn More</a>
+    </div>
+
+    <div class="card">
+      <img src="maldives.png" alt="Maldives">
+      <h3>MALDIVES</h3>
+      <p>Escape to the Maldives, a paradise of turquoise lagoons, white sandy beaches, and luxurious overwater villas.</p>
+      <a href="#maldives-popup" class="button">Learn More</a>
+    </div>
+    <div class="card">
+      <img src="indonesia.png" alt="Indonesia">
+      <h3>INDONESIA</h3>
+      <p>Uncover the magic of Indonesia with Bali’s beaches, Ubud’s jungles, and Komodo Island’s wild wonders.</p>
+      <a href="#indonesia-popup" class="button">Learn More</a>
+    </div>
+
+    <div class="card">
+      <img src="brazil.png" alt="Brazil">
+      <h3>BRAZIL</h3>
+      <p>Feel the rhythm of Brazil through Rio’s Carnival, the Christ the Redeemer statue, and the sun-soaked Copacabana Beach.</p>
+      <a href="#brazil-popup" class="button">Learn More</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- INDIA POPUP -->
+<div id="india-popup" class="popup">
+  <div class="popup-content">
+    <a href="#" class="close">&times;</a>
+    <h2>Explore India – Colors & Culture Tour</h2>
+    <p><b>Duration:</b> 12 Days | <b>Best Time:</b> Oct – Mar</p>
+    <p><b>Day-wise Itinerary:</b></p>
+    <ul>
+      <li>Day 1-2: Delhi – Red Fort, India Gate, Lotus Temple</li>
+      <li>Day 3-4: Agra – Taj Mahal, Agra Fort, Fatehpur Sikri</li>
+      <li>Day 5-6: Jaipur – Amber Fort, Hawa Mahal, City Palace</li>
+      <li>Day 7-8: Kerala – Alleppey backwaters, houseboat stay</li>
+      <li>Day 9-10: Goa – Beaches, Portuguese architecture</li><br>
+      <li>Day 11-12: Mumbai – Gateway of India, Marine Drive, Elephanta Caves</li><br>
+    </ul>
+    <p><b>Hotels:</b></p>
+    <ul>
+      <li>Delhi – The Leela Palace</li>
+      <li>Agra – ITC Mughal</li>
+      <li>Jaipur – Rambagh Palace</li>
+      <li>Kerala – Houseboat stay in Alleppey</li>
+      <li>Goa – Taj Exotica Resort</li>
+      <li>Mumbai – The Oberoi</li>
+    </ul>
+    <p><b>Highlights:</b> Cultural heritage, beaches, forts, temples.</p>
+    <p><b>Extras:</b> Yoga in Kerala, Bollywood tour in Mumbai.</p>
+  </div>
+</div>
+
+<!-- GREECE POPUP -->
+<div id="greece-popup" class="popup">
+  <div class="popup-content">
+    <a href="#" class="close">&times;</a>
+    <h2>Discover Greece – Ancient Wonders & Island Bliss</h2>
+    <p><b>Duration:</b> 8 Days | <b>Best Time:</b> Apr – Jun</p>
+    <p><b>Day-wise Itinerary:</b></p>
+    <ul>
+      <li>Day 1-2: Athens – Acropolis, Parthenon, Plaka neighborhood</li>
+      <li>Day 3-4: Santorini – Sunset at Oia, black sand beaches, wine tasting</li>
+      <li>Day 5: Mykonos – Little Venice, beaches, nightlife</li>
+      <li>Day 6-7: Delphi & Meteora – Ancient ruins, cliff monasteries</li>
+      <li>Day 8: Athens Departure</li>
+    </ul>
+    <p><b>Hotels:</b></p>
+    <ul>
+      <li>Athens – Electra Palace Hotel</li>
+      <li>Santorini – Canaves Oia Suites</li>
+      <li>Mykonos – Belvedere Hotel</li>
+      <li>Delphi – Amalia Hotel Delphi</li>
+    </ul>
+    <p><b>Highlights:</b> Ancient ruins, sunsets, island hopping.</p>
+    <p><b>Extras:</b> Sailing tour around Cyclades islands.</p>
+  </div>
+</div>
+
+<!-- ITALY POPUP -->
+<div id="italy-popup" class="popup">
+  <div class="popup-content">
+    <a href="#" class="close">&times;</a>
+    <h2>Italy – Romance & Art Tour</h2>
+    <p><b>Duration:</b> 10 Days | <b>Best Time:</b> Apr – Jun, Sep – Oct</p>
+    <p><b>Day-wise Itinerary:</b></p>
+    <ul>
+      <li>Day 1-2: Rome – Colosseum, Vatican City, Trevi Fountain</li>
+      <li>Day 3-4: Florence – Duomo, Uffizi Gallery, Ponte Vecchio</li>
+      <li>Day 5-6: Venice – Gondola ride, St. Mark’s Square, Murano glass</li>
+      <li>Day 7-8: Tuscany – Wine tasting, medieval towns</li>
+      <li>Day 9-10: Amalfi Coast – Positano, Capri Island boat tour</li>
+    </ul>
+    <p><b>Hotels:</b></p>
+    <ul>
+      <li>Rome – Hotel Hassler Roma</li>
+      <li>Florence – Hotel Lungarno</li>
+      <li>Venice – Gritti Palace</li>
+      <li>Tuscany – Castello di Casole</li>
+      <li>Amalfi Coast – Le Sirenuse, Positano</li>
+    </ul>
+    <p><b>Highlights:</b> Art, canals, countryside, romantic vibes.</p>
+    <p><b>Extras:</b> Cooking class in Tuscany, gondola ride in Venice.</p>
+  </div>
+</div>
+
+<!-- THAILAND POPUP -->
+<div id="thailand-popup" class="popup">
+  <div class="popup-content">
+    <a href="#" class="close">&times;</a>
+    <h2>Thailand – Temples & Tropical Beaches</h2>
+    <p><b>Duration:</b> 7 Days | <b>Best Time:</b> Nov – Feb</p>
+    <p><b>Day-wise Itinerary:</b></p>
+    <ul>
+      <li>Day 1-2: Bangkok – Grand Palace, Wat Pho, floating markets</li>
+      <li>Day 3-4: Chiang Mai – Elephant sanctuary, Doi Suthep temple, night bazaar</li>
+      <li>Day 5-7: Phuket/Krabi – Beaches, Phi Phi Islands, snorkeling</li>
+    </ul>
+    <p><b>Hotels:</b></p>
+    <ul>
+      <li>Bangkok – Mandarin Oriental</li>
+      <li>Chiang Mai – Four Seasons Chiang Mai</li>
+      <li>Phuket – Sri Panwa Resort</li>
+    </ul>
+    <p><b>Highlights:</b> Temples, beaches, adventure.</p>
+    <p><b>Extras:</b> Thai cooking class, spa massage.</p>
+  </div>
+</div>
+
+<!-- LONDON POPUP -->
+<div id="london-popup" class="popup">
+  <div class="popup-content">
+    <a href="#" class="close">&times;</a>
+    <h2>London – Royal Heritage & Modern Wonders</h2>
+    <p><b>Duration:</b> 6 Days | <b>Best Time:</b> Mar – May, Sep – Nov</p>
+    <p><b>Day-wise Itinerary:</b></p>
+    <ul>
+      <li>Day 1-2: London – Buckingham Palace, Big Ben, London Eye, Tower of London</li>
+      <li>Day 3: Windsor Castle day trip</li>
+      <li>Day 4: Oxford & Cambridge colleges tour</li>
+      <li>Day 5-6: London – Museums, shopping, West End theater</li>
+    </ul>
+    <p><b>Hotels:</b></p>
+    <ul>
+      <li>London – The Savoy</li>
+      <li>Windsor – Castle Hotel Windsor</li>
+      <li>Oxford – Old Bank Hotel</li>
+    </ul>
+    <p><b>Highlights:</b> Palaces, museums, historic architecture.</p>
+    <p><b>Extras:</b> Thames river cruise, afternoon tea experience.</p>
+  </div>
+</div>
+
+<!-- MALDIVES POPUP -->
+<div id="maldives-popup" class="popup">
+  <div class="popup-content">
+    <a href="#" class="close">&times;</a>
+    <h2>Maldives – Luxury Island Escape</h2>
+    <p><b>Duration:</b> 5 Days | <b>Best Time:</b> Nov – Apr</p>
+    <p><b>Day-wise Itinerary:</b></p>
+    <ul>
+      <li>Day 1: Arrival in Male, transfer to resort island</li>
+      <li>Day 2-4: Island activities – snorkeling, diving, spa, beach</li>
+      <li>Day 5: Departure via Male</li>
+    </ul>
+    <p><b>Hotels:</b></p>
+    <ul>
+      <li>Overwater Villa – Soneva Jani</li>
+      <li>Beachfront Resort – Baros Maldives</li>
+    </ul>
+    <p><b>Highlights:</b> Beaches, lagoons, marine life.</p>
+    <p><b>Extras:</b> Private dinner, dolphin watching, sunset cruise.</p>
+  </div>
+</div>
+
+<!-- INDONESIA POPUP -->
+<div id="indonesia-popup" class="popup">
+  <div class="popup-content">
+    <a href="#" class="close">&times;</a>
+    <h2>Indonesia – Island Adventure & Culture</h2>
+    <p><b>Duration:</b> 8 Days | <b>Best Time:</b> Apr – Oct</p>
+    <p><b>Day-wise Itinerary:</b></p>
+    <ul>
+      <li>Day 1-2: Bali – Seminyak beaches, Ubud Monkey Forest, rice terraces</li>
+      <li>Day 3: Mount Batur sunrise trek & hot springs</li>
+      <li>Day 4-5: Lombok – Gili Islands snorkeling & diving</li>
+      <li>Day 6-7: Komodo Island – Komodo dragons, Pink Beach</li>
+      <li>Day 8: Departure from Bali</li>
+    </ul>
+    <p><b>Hotels:</b></p>
+    <ul>
+      <li>Bali – Four Seasons Resort Bali at Sayan</li>
+      <li>Lombok – Jeeva Klui Resort</li>
+      <li>Komodo – Plataran Komodo Resort</li>
+    </ul>
+    <p><b>Highlights:</b> Adventure, beaches, culture.</p>
+    <p><b>Extras:</b> Balinese dance show, spa & wellness.</p>
+  </div>
+</div>
+
+<!-- BRAZIL POPUP -->
+<div id="brazil-popup" class="popup">
+  <div class="popup-content">
+    <a href="#" class="close">&times;</a>
+    <h2>Brazil - Carnival & Natural Wonders</h2>
+    <p><b>Duration:</b> 10 Days | <b>Best Time:</b> Dec – Mar</p>
+    <p><b>Day-wise Itinerary:</b></p>
+    <ul>
+      <li>Day 1-2: Rio - Christ the Redeemer, Sugarloaf, Copacabana Beach</li>
+      <li>Day 3: Tijuca Forest & Samba Show</li>
+      <li>Day 4-5: Iguazu Falls - Brazilian & Argentinian sides</li>
+      <li>Day 6-7: Salvador - Colonial architecture, Afro-Brazilian culture</li>
+      <li>Day 8-10: Amazon - Jungle tour, wildlife, river cruise</li>
+    </ul>
+    <p><b>Hotels:</b></p>
+    <ul>
+      <li>Rio – Copacabana Palace</li>
+      <li>Iguazu Falls – Belmond Hotel das Cataratas</li>
+      <li>Salvador – Fera Palace Hotel</li>
+      <li>Amazon – Juma Amazon Lodge</li>
+    </ul>
+    <p><b>Highlights:</b> Beaches, waterfalls, carnival, rainforest.</p>
+    <p><b>Extras:</b> Samba dance class, river cruise in Amazon.</p>
+  </div>
+</div>
+
+<section id="about" class="fade-in">
+    <h1>About Us</h1>
+    <p>Travelsphere is your digital escape — a space to discover breathtaking destinations, unique cuisines, and travel inspirations that awaken your inner explorer.</p>
+  </section>
+
+ <section id="menu" class="fade-in">
+  <h1>Our Packages</h1>
+  <p>Choose your dream destination and start your adventure with our exclusive travel packages!</p>
+  
+  <div class="table-container">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Packages</th>
+          <th>Price</th>
+          <th>Book Now</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>India</td>
+          <td>15 Days 1 Night</td>
+          <td>₹90,000/person<br><small>(Group discount for 15+)</small></td>
+          <td><a href="#register" class="button">Join Us</a></td>
+        </tr>
+        <tr>
+          <td>Greece</td>
+          <td>11 Days 1 Night</td>
+          <td>₹1,00,000/person<br><small>(Group discount for 20+)</small></td>
+          <td><a href="#register" class="button">Join Us</a></td>
+        </tr>
+        <tr>
+          <td>Italy</td>
+          <td>12 Days 1 Night</td>
+          <td>₹1,50,000/person<br><small>(Group discount for 15+)</small></td>
+          <td><a href="#register" class="button">Join Us</a></td>
+        </tr>
+        <tr>
+          <td>Thailand</td>
+          <td>11 Days 1 Night</td>
+          <td>₹1,40,000/person<br><small>(Group discount for 15+)</small></td>
+          <td><a href="#register" class="button">Join Us</a></td>
+        </tr>
+        <tr>
+          <td>London</td>
+          <td>15 Days 1 Night</td>
+          <td>₹2,50,000/person<br><small>(Group discount for 15+)</small></td>
+          <td><a href="#register" class="button">Join Us</a></td>
+        </tr>
+        <tr>
+          <td>Maldives</td>
+          <td>15 Days 1 Night</td>
+          <td>₹1,75,000/person<br><small>(Group discount for 15+)</small></td>
+          <td><a href="#register" class="button">Join Us</a></td>
+        </tr>
+        <tr>
+          <td>Indonesia</td>
+          <td>15 Days 1 Night</td>
+          <td>₹3,00,000/person<br><small>(Group discount for 15+)</small></td>
+          <td><a href="#register" class="button">Join Us</a></td>
+        </tr>
+        <tr>
+          <td>Brazil</td>
+          <td>15 Days 1 Night</td>
+          <td>₹2,50,000/person<br><small>(Group discount for 15+)</small></td>
+          <td><a href="#register" class="button">Join Us</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="register" class="fade-in">
+  <h1>Register Now</h1>
+  <p>Start your adventure today! Sign up and be part of a community that loves to travel, explore, and share beautiful memories.</p>
+
+  <div class="form-container">
+    <h2>INFORMATION</h2>
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" pattern="[A-Za-z ]+" placeholder="Enter your name" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" name="phone" pattern="[0-9]{10}" placeholder="Enter 10-digit phone number" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+      <button type="submit" class="button">Register</button>
+    </form>
+  </div>
+
+  <a href="#home" class="button back-button">Back to Top</a>
+</section>
+
+  <footer>
+    <p>© 2025 Travelsphere | Designed by Shrushti 🌍</p>
+  </footer>
+</body>
+</html>
